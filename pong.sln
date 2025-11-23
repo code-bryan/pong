@@ -1,0 +1,19 @@
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2012
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "pong", "pong.csproj", "{6DC144B0-C425-4F45-A449-F4D44EF22159}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+	Debug|Any CPU = Debug|Any CPU
+	ExportDebug|Any CPU = ExportDebug|Any CPU
+	ExportRelease|Any CPU = ExportRelease|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6DC144B0-C425-4F45-A449-F4D44EF22159}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6DC144B0-C425-4F45-A449-F4D44EF22159}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6DC144B0-C425-4F45-A449-F4D44EF22159}.ExportDebug|Any CPU.ActiveCfg = ExportDebug|Any CPU
+		{6DC144B0-C425-4F45-A449-F4D44EF22159}.ExportDebug|Any CPU.Build.0 = ExportDebug|Any CPU
+		{6DC144B0-C425-4F45-A449-F4D44EF22159}.ExportRelease|Any CPU.ActiveCfg = ExportRelease|Any CPU
+		{6DC144B0-C425-4F45-A449-F4D44EF22159}.ExportRelease|Any CPU.Build.0 = ExportRelease|Any CPU
+	EndGlobalSection
+EndGlobal

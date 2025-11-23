@@ -1,0 +1,91 @@
+[gd_scene load_steps=8 format=3 uid="uid://dv63myy3e62h3"]
+
+[ext_resource type="PackedScene" uid="uid://bo7edr3ikx8oi" path="res://Components/Paddler/paddler.tscn" id="1_pq8q7"]
+[ext_resource type="Script" uid="uid://coput2tvvo756" path="res://Components/GameManager/GameManager.cs" id="1_vvh5c"]
+[ext_resource type="PackedScene" uid="uid://dq7miipn7ya04" path="res://Components/Ball/ball.tscn" id="2_pyidc"]
+[ext_resource type="Script" uid="uid://bkse37ke7lb3q" path="res://Components/Paddler/Player.cs" id="3_28aoi"]
+[ext_resource type="Script" uid="uid://cndif8w0pefuh" path="res://Components/Paddler/Enemy.cs" id="3_jnlp7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pq8q7"]
+size = Vector2(1152, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pyidc"]
+size = Vector2(64, 653)
+
+[node name="Root" type="Node2D"]
+
+[node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("TimerNode", "ScoreLeft", "ScoreRight", "BallNode", "PlayerScore", "CpuScore")]
+script = ExtResource("1_vvh5c")
+TimerNode = NodePath("../BallTimer")
+ScoreLeft = NodePath("../Outbound/ScoreLeft")
+ScoreRight = NodePath("../Outbound/ScoreRight")
+BallNode = NodePath("../Ball")
+PlayerScore = NodePath("../Hud/PlayerScore")
+CpuScore = NodePath("../Hud/CpuScore")
+
+[node name="CPU" parent="." node_paths=PackedStringArray("Ball") instance=ExtResource("1_pq8q7")]
+position = Vector2(1082, 324)
+script = ExtResource("3_jnlp7")
+Ball = NodePath("../Ball")
+
+[node name="Player" parent="." instance=ExtResource("1_pq8q7")]
+position = Vector2(50, 324)
+script = ExtResource("3_28aoi")
+
+[node name="Ball" parent="." node_paths=PackedStringArray("Player", "Cpu") instance=ExtResource("2_pyidc")]
+position = Vector2(576, 324)
+Player = NodePath("../Player")
+Cpu = NodePath("../CPU")
+
+[node name="Outbound" type="Node" parent="."]
+
+[node name="Borders" type="StaticBody2D" parent="Outbound"]
+light_mask = 2
+collision_layer = 2
+collision_mask = 3
+
+[node name="Top" type="CollisionShape2D" parent="Outbound/Borders"]
+position = Vector2(576, -32)
+shape = SubResource("RectangleShape2D_pq8q7")
+
+[node name="Bottom" type="CollisionShape2D" parent="Outbound/Borders"]
+position = Vector2(576, 681)
+shape = SubResource("RectangleShape2D_pq8q7")
+
+[node name="ScoreLeft" type="Area2D" parent="Outbound"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Outbound/ScoreLeft"]
+position = Vector2(-32, 322.5)
+shape = SubResource("RectangleShape2D_pyidc")
+
+[node name="ScoreRight" type="Area2D" parent="Outbound"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Outbound/ScoreRight"]
+position = Vector2(1184, 324)
+shape = SubResource("RectangleShape2D_pyidc")
+
+[node name="BallTimer" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Hud" type="CanvasLayer" parent="."]
+
+[node name="PlayerScore" type="Label" parent="Hud"]
+offset_left = 456.0
+offset_right = 496.0
+offset_bottom = 69.0
+theme_override_font_sizes/font_size = 50
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CpuScore" type="Label" parent="Hud"]
+offset_left = 648.0
+offset_right = 688.0
+offset_bottom = 69.0
+theme_override_font_sizes/font_size = 50
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="timeout" from="BallTimer" to="GameManager" method="_on_ball_timer_timeout"]
